@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POL1002 Eksamensveileder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">NTNU POL1002</p>
+      <h1>Eksamensveileder</h1>
+    </div>
+    <nav class="tabs" aria-label="Hovednavigasjon">
+      <button class="tab active" data-view="overview">Oversikt</button>
+      <button class="tab" data-view="themes">Temaer</button>
+      <button class="tab" data-view="compare">Sammenlign</button>
+      <button class="tab" data-view="practice">Trening</button>
+      <button class="tab" data-view="essay">Essay</button>
+      <button class="tab" data-view="exam">Prøveeksamen</button>
+      <button class="tab" data-view="review">Repetisjon</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Bygget på forelesninger og notater i OPA-mappen</p>
+        <h2>Øv slik eksamen faktisk tester deg.</h2>
+        <p>Prioriter gjentatte temaer, teorisammenligninger, typiske essaykoblinger og sensorlogikk fremfor passiv lesing.</p>
+      </div>
+      <div class="exam-panel" aria-label="Eksamensformat">
+        <div><span>5.6</span><p>eksamen 5. juni 2026, fem timer</p></div>
+        <div><span>20</span><p>flervalgsoppgaver</p></div>
+        <div><span>6</span><p>kortsvar, maks 100 ord</p></div>
+        <div><span>1</span><p>essay valgt av to tema</p></div>
+      </div>
+    </section>
+
+    <section class="view active" id="overview">
+      <div class="section-title">
+        <p class="eyebrow">Sensorblikk</p>
+        <h2>Mest sannsynlig på eksamen</h2>
+      </div>
+      <div class="dashboard" id="priorityDashboard"></div>
+      <div class="split">
+        <article class="panel">
+          <h3>Dagens beste økt</h3>
+          <p>Start med 10 flervalg, skriv ett kortsvar på maks 100 ord, og avslutt med én essaydisposisjon. Det trener akkurat eksamensformen uten at du drukner i pensum.</p>
+          <div class="action-row">
+            <button type="button" data-jump="practice">Gå til trening</button>
+            <button type="button" data-jump="exam">Åpne prøveeksamen</button>
+          </div>
+        </article>
+        <article class="panel">
+          <h3>Siste uke før eksamen</h3>
+          <div class="week-plan" id="weekPlan"></div>
+        </article>
+      </div>
+      <article class="panel">
+        <h3>Hva gir uttelling hos sensor</h3>
+        <div class="rubric" id="rubric"></div>
+      </article>
+    </section>
+
+    <section class="view" id="themes">
+      <div class="section-title">
+        <p class="eyebrow">Pensumkart</p>
+        <h2>Søkbare temaer med kilder og eksamensbruk</h2>
+      </div>
+      <div class="toolbar">
+        <label for="topicSearch">Søk i temaer</label>
+        <input id="topicSearch" type="search" placeholder="Søk etter f.eks. Kingdon, NPM, kommune, evaluering">
+      </div>
+      <div class="topic-grid" id="topicGrid"></div>
+    </section>
+
+    <section class="view" id="compare">
+      <div class="section-title">
+        <p class="eyebrow">Teorisammenligning</p>
+        <h2>Kortene som ofte avgjør karakteren</h2>
+      </div>
+      <div class="compare-grid" id="compareGrid"></div>
+    </section>
+
+    <section class="view" id="practice">
+      <div class="split">
+        <div>
+          <div class="section-title">
+            <p class="eyebrow">Aktiv trening</p>
+            <h2>Flervalg og kortsvar</h2>
+          </div>
+          <div class="trainer">
+            <div class="mode-row" role="tablist" aria-label="Oppgavetype">
+              <button class="mode active" data-mode="mc">Flervalg</button>
+              <button class="mode" data-mode="short">Kortsvar</button>
+            </div>
+            <article class="question-box">
+              <div class="question-meta">
+                <span id="questionTag">Teorisammenligning</span>
+                <button id="newQuestion" type="button">Ny oppgave</button>
+              </div>
+              <h3 id="questionText"></h3>
+              <div id="answerArea"></div>
+              <div class="result" id="resultBox" aria-live="polite"></div>
+            </article>
+          </div>
+        </div>
+        <aside class="panel">
+          <h3>Kortsvar: sensorfilter</h3>
+          <p>Et godt kortsvar har definisjon, forklaring, ett eksempel og analytisk relevans. Over 100 ord er en eksamensrisiko.</p>
+          <div class="mini-score" id="practiceStats"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view" id="essay">
+      <div class="section-title">
+        <p class="eyebrow">Realistiske essaykoblinger</p>
+        <h2>Velg et essayspor og skriv disposisjon</h2>
+      </div>
+      <div class="essay-layout">
+        <div class="essay-list" id="essayList"></div>
+        <div class="workspace">
+          <div class="workspace-head">
+            <h3 id="essayTitle">Velg et essaytema</h3>
+            <button id="copyOutline" type="button">Sett inn mal</button>
+          </div>
+          <p id="essayPrompt"></p>
+          <textarea id="outlineBox" rows="12" placeholder="Skriv en disposisjon: påstand, teori, sammenligning, eksempel, vurdering."></textarea>
+          <div class="score-row">
+            <button id="scoreOutline" type="button">Vurder disposisjon</button>
+            <span id="wordCount">0 ord</span>
+          </div>
+          <div class="result" id="outlineFeedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="exam">
+      <div class="section-title">
+        <p class="eyebrow">Simulert eksamen</p>
+        <h2>20 flervalg, 6 kortsvar og 1 essay</h2>
+      </div>
+      <div class="exam-shell">
+        <aside class="exam-sidebar">
+          <button id="startExam" type="button">Start prøve</button>
+          <button id="finishExam" type="button">Lever prøve</button>
+          <div class="timer" id="examTimer">05:00:00</div>
+          <div class="mini-score" id="examProgress">Ikke startet</div>
+        </aside>
+        <div class="exam-paper" id="examPaper"></div>
+      </div>
+    </section>
+
+    <section class="view" id="review">
+      <div class="section-title">
+        <p class="eyebrow">Svakhetssporing</p>
+        <h2>Temaer du bør repetere</h2>
+      </div>
+      <div class="split">
+        <article class="panel">
+          <h3>Anbefalt lesing</h3>
+          <div id="weakList"></div>
+          <button id="clearWeak" type="button">Nullstill vurderinger</button>
+        </article>
+        <article class="panel">
+          <h3>Kildesporing</h3>
+          <div id="sourceMap"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Kilder: forelesnings-PPTX og PDF-notater i OPA-mappen, inkludert oppsummeringsforelesning, POL1002-samlefil og undervisningsøktene U1-U9.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
